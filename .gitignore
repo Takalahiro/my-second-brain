@@ -1,0 +1,38 @@
+# ===== Node / pnpm =====
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Astro =====
+.astro/
+dist/
+.output/
+
+# ===== 环境变量（重要！里面会放 API Key）=====
+.env
+.env.local
+.env.production
+.env.development
+
+# ===== 编辑器 =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Cloudflare =====
+.wrangler/
+.dev.vars
+
+# ===== 同步生成的内容（由脚本自动生成，不需要提交）=====
+src/content/notes/
+
+# ===== Pagefind 搜索索引（构建时生成）=====
+public/pagefind/

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="第二大脑 · 首页" description="我的个人知识库，记录学习与思考">
+  <section class="hero">
+    <h1>🧠 欢迎来到我的第二大脑</h1>
+    <p class="lead">这里是我学习、思考、记录的地方。</p>
+  </section>
+
+  <section>
+    <h2>📚 正在学习的课程</h2>
+    <ul>
+      <li><strong>DATA1001</strong> · 数据科学基础</li>
+      <li><strong>INFO1110 / INFO1111</strong> · 信息学入门</li>
+      <li><strong>MATH</strong> · 数学</li>
+      <li><strong>计算机</strong> · 计算机相关</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>✨ 这个站点能做什么？</h2>
+    <p>
+      我把 <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a> 
+      里的笔记同步到这里，自动生成可搜索、可分享的知识库。支持：
+    </p>
+    <ul>
+      <li>📝 Markdown 渲染</li>
+      <li>🔗 双向链接 <code>[[wiki-link]]</code></li>
+      <li>🏷️ 标签与分类</li>
+      <li>🔍 全文搜索（待实现）</li>
+      <li>🌓 自动暗色模式</li>
+    </ul>
+  </section>
+
+  <p class="cta">
+    👉 <a href="/notes">浏览所有笔记 →</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 1rem 0 2rem;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-size: 2.25rem;
+    margin: 0 0 0.5rem;
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+  section h2 {
+    margin-bottom: 1rem;
+  }
+
+  .cta {
+    margin-top: 3rem;
+    padding: 1.25rem;
+    background: var(--color-code-bg);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.05rem;
+  }
+  .cta a {
+    font-weight: 600;
+  }
+</style>

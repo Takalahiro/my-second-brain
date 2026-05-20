@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// 获取所有笔记（过滤掉草稿和未发布的）
+const allNotes = await getCollection('notes', ({ data }) => {
+  return data.published !== false && data.draft !== true;
+});
+
+// 按日期倒序
+const notes = allNotes.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+
+<BaseLayout title="所有笔记 | 我的第二大脑">
+  <header class="page-header">
+    <h1>📝 笔记</h1>
+    <p>{notes.length} 篇笔记 · 持续生长中</p>
+  </header>
+
+  <ul class="note-list">
+    {notes.map((note) => (
+      <li class="note-item">
+        <a href={`/notes/${note.id}`}>
+          <h2>{note.data.title}</h2>
+          {note.data.description && <p class="desc">{note.data.description}</p>}
+          <div class="meta">
+            <time datetime={note.data.date.toISOString()}>{fmt(note.data.date)}</time>
+            {note.data.tags && note.data.tags.length > 0 && (
+              <span class="tags">
+                {note.data.tags.map((t) => <span class="tag">#{t}</span>)}
+              </span>
+            )}
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .page-header h1 {
+    margin: 0 0 0.5rem;
+  }
+  .page-header p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .note-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .note-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .note-item:last-child {
+    border-bottom: none;
+  }
+  .note-item a {
+    display: block;
+    padding: 1.25rem 0;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease;
+  }
+  .note-item a:hover {
+    transform: translateX(4px);
+  }
+  .note-item h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    color: var(--color-text);
+  }
+  .note-item a:hover h2 {
+    color: var(--color-primary);
+  }
+  .desc {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+  .meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+  .tags {
+    display: inline-flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--color-code-bg);
+    color: var(--color-text-muted);
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import '../../styles/global.css';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => {
+    return data.published !== false;
+  });
+
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+type Props = { note: CollectionEntry<'notes'> };
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{note.data.title} | 我的第二大脑</title>
+  </head>
+  <body>
+    <main class="container">
+      <a href="/notes" class="back-link">← 返回笔记列表</a>
+
+      <article>
+        <header class="article-header">
+          <h1>{note.data.title}</h1>
+          <div class="article-meta">
+            <time>{note.data.date.toLocaleDateString('zh-CN')}</time>
+            {note.data.tags && note.data.tags.length > 0 && (
+              <span>
+                {note.data.tags.map((tag) => (
+                  <span class="tag">#{tag}</span>
+                ))}
+              </span>
+            )}
+          </div>
+        </header>
+
+        <Content />
+      </article>
+    </main>
+  </body>
+</html>
