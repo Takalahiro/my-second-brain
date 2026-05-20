@@ -1,0 +1,3 @@
+[submodule "src/content/notes-raw"]
+	path = src/content/notes-raw
+	url = https://github.com/Takalahiro/obsidian-vault.git
